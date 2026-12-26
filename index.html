@@ -3,48 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio of Léa De Paepe, Epitech student looking for an IT internship.">
     <title>Léa De Paepe, developer</title>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
+ 
 <body>
     <div id="progres"></div>
     <nav>
         <a class="logo" href="#home">LDP<span>_</span></a><div class="liens">
-        <a href="#about" data-fr="À propos">About</a>
         <a href="#projects" data-fr="Projets">Projects</a>
+        <a href="#about" data-fr="À propos">About</a>
+        
         <a href="#skills" data-fr="Compétences">Skills</a>
-        <a href="#terminal">Terminal</a>
+        <a href="#experience" data-fr="Expériences">Experience</a>
+        
         <a href="#contact">Contact</a></div>
+        <button id="theme" type="button" aria-label="Light or dark theme">◐</button>
         <button id="lang" type="button">Français</button>
     </nav>
-
-
+ 
+ 
     <main>
     <header id="home">
         <div>
             <h1>Léa<br>De Paepe</h1>
-            <p data-fr="Étudiante en 1re année à Epitech Toulouse, je vise la cybersécurité ou la robotique, et je veux créer des jeux en indépendant.">First-year Epitech student in Toulouse, aiming for cybersecurity or robotics, and making games independently.</p>
+            <p class="dispo" data-fr="Je cherche un stage de 4 à 6 mois, juillet à décembre 2027">Looking for a 4 to 6 month internship, July to December 2027</p>
+            <p data-fr="Étudiante en 1re année à Epitech Toulouse, je vise la cybersécurité ou la robotique, et je veux créer des jeux indé.">First-year Epitech student in Toulouse, aiming for cybersecurity or robotics, and making games independently.</p>
             <a class="bouton" href="CV_Lea_De_Paepe.pdf" data-fr="Télécharger mon CV">Download my CV</a>
+            <a class="bouton" href="#contact" data-fr="Me contacter">Contact me</a>
         </div>
             
         <img src="image/photo.jpg" alt="Léa De Paepe" onerror="this.remove()"></header>
-            
+         
+        <section id="projects"><h2 data-fr="Mes projets">My projects</h2>
+            <div id="filtres"><button data-f="all" aria-pressed="true" data-fr="Tous">All</button><button data-f="systems" aria-pressed="false" data-fr="Système">Systems</button><button data-f="games" aria-pressed="false" data-fr="Jeux">Games</button></div>
+            <div class="grille">
+            <article data-cat="systems"><img src="image/lain.png" alt="Lain-inspired OS" onerror="this.remove()"><div><h3>Lain-inspired OS</h3><p data-fr="Un système d’exploitation inspiré de l’ambiance de Serial Experiments Lain.">An operating system inspired by the atmosphere of Serial Experiments Lain.</p><p class="tags">OS</p><p class="statut" data-fr="En cours">In progress</p></div></article>
+            <article data-cat="systems"><img src="image/hyprland.png" alt="Hyprland rice" onerror="this.remove()"><div><h3>Hyprland rice</h3><p data-fr="Un bureau Linux que j’ai configuré et personnalisé à la main.">A Linux desktop I configured and customised by hand.</p><p class="tags">Linux, Hyprland</p><p class="statut" data-fr="Configuration personnelle">Personal setup</p></div></article>
+            <article data-cat="games"><img src="image/duckhunt.png" alt="Duck Hunt" onerror="this.remove()"><div><h3>Duck Hunt</h3><p data-fr="Ma version du classique jeu de tir, mon premier jeu graphique, réalisé à Epitech avec la CSFML. Je vois encore comment l’améliorer.">My take on the classic shooting game, my first graphical game, made at Epitech with CSFML. I still see room to improve it.</p><p class="tags">C, CSFML</p><p class="statut" data-fr="Projet d’école">School project</p></div></article>
+            <article data-cat="systems"><img src="image/ls.png" alt="my ls" onerror="this.remove()"><div><h3>my ls</h3><p data-fr="Une réécriture de la commande Unix ls.">A rewrite of the Unix ls command.</p><p class="tags">C, Unix</p><p class="statut" data-fr="Projet d’école">School project</p></div></article>
+            <article data-cat="systems"><img src="image/printf.png" alt="my printf" onerror="this.remove()"><div><h3>my printf</h3><p data-fr="Une réécriture de la fonction printf du C.">A rewrite of the C printf function.</p><p class="tags">C</p><p class="statut" data-fr="Projet d’école">School project</p></div></article>
+            <article data-cat="systems"><img src="image/sudo.png" alt="my sudo" onerror="this.remove()"><div><h3>my sudo</h3><p data-fr="Une réécriture de la commande sudo, qui exécute des commandes avec d’autres droits.">A rewrite of the sudo command, which runs commands with other privileges.</p><p class="tags">C, Unix</p><p class="statut" data-fr="Projet">Project</p></div></article>
+        </div></section>
+
         <section id="about"><h2 data-fr="À propos">About me</h2>
             <p data-fr="Ce qui me motive, c’est de surmonter les difficultés pour résoudre un problème. J’aime comprendre comment les choses fonctionnent, c’est pourquoi j’ai installé et testé de nombreux systèmes. Avec une documentation et une semaine, j’apprends généralement les bases d’un nouveau langage.">What drives me is getting past a difficulty to solve a problem. I like to understand how things work, which is why I have installed and tried many operating systems. With documentation and a week, I can usually learn the basics of a new language.</p>
         </section>
     
-        <section id="projects"><h2 data-fr="Mes projets">My projects</h2>
-            <div id="filtres"><button data-f="all" aria-pressed="true" data-fr="Tous">All</button><button data-f="systems" aria-pressed="false" data-fr="Système">Systems</button><button data-f="games" aria-pressed="false" data-fr="Jeux">Games</button></div>
-            <div class="grille">
-            <article data-cat="systems"><img src="images/lain.png" alt="Lain-inspired OS" onerror="this.remove()"><div><h3>Lain-inspired OS</h3><p data-fr="Un système d’exploitation inspiré de l’ambiance de Serial Experiments Lain.">An operating system inspired by the atmosphere of Serial Experiments Lain.</p><p class="tags">OS</p><p class="statut" data-fr="En cours">In progress</p></div></article>
-            <article data-cat="systems"><img src="images/hyprland.png" alt="Hyprland rice" onerror="this.remove()"><div><h3>Hyprland rice</h3><p data-fr="Un bureau Linux que j’ai configuré et personnalisé à la main.">A Linux desktop I configured and customised by hand.</p><p class="tags">Linux, Hyprland</p><p class="statut" data-fr="Configuration personnelle">Personal setup</p></div></article>
-            <article data-cat="games"><img src="images/duckhunt.png" alt="Duck Hunt" onerror="this.remove()"><div><h3>Duck Hunt</h3><p data-fr="Ma version du classique jeu de tir, mon premier jeu graphique, réalisé à Epitech avec la CSFML. Je vois encore comment l’améliorer.">My take on the classic shooting game, my first graphical game, made at Epitech with CSFML. I still see room to improve it.</p><p class="tags">C, CSFML</p><p class="statut" data-fr="Projet d’école">School project</p></div></article>
-            <article data-cat="systems"><img src="images/ls.png" alt="my ls" onerror="this.remove()"><div><h3>my ls</h3><p data-fr="Une réécriture de la commande Unix ls.">A rewrite of the Unix ls command.</p><p class="tags">C, Unix</p><p class="statut" data-fr="Projet d’école">School project</p></div></article>
-            <article data-cat="systems"><img src="images/printf.png" alt="my printf" onerror="this.remove()"><div><h3>my printf</h3><p data-fr="Une réécriture de la fonction printf du C.">A rewrite of the C printf function.</p><p class="tags">C</p><p class="statut" data-fr="Projet d’école">School project</p></div></article>
-        </div></section>
-
         <section id="skills"><h2 data-fr="Compétences">Skills</h2>
             <div class="grille petite">
             <div><h3 data-fr="Outils">Tools</h3><p data-fr="Git, GitHub, Neovim, VS Code, CSFML">Git, GitHub, Neovim, VS Code, CSFML</p></div>
@@ -52,19 +59,19 @@
             <div><h3 data-fr="Langages">Languages</h3><p>C, C#, Python, SQL</p></div>
             <div><h3 data-fr="Déjà utilisés">Also used</h3><p>HTML, CSS, JavaScript, Lua</p></div>
             <div><h3 data-fr="En cours d’apprentissage">Learning</h3><p>Rust, regex</p></div>
-            <div><h3 data-fr="Systèmes">Systems</h3><p>Arch (incl. manual install), Debian, Ubuntu, Mint, Kali, Parrot, Tails, UNIX, Bash</p></div>
-            <div><h3 data-fr="Sécurité et vie privée">Security and privacy</h3><p>Wireshark, Nmap (basics), Tor, Proton Mail</p></div>
+            <div><h3 data-fr="Systèmes">Systems</h3><p data-fr="Arch (installation manuelle incluse), Debian, Ubuntu, Mint, Kali, Parrot, Tails, UNIX, Bash">Arch (incl. manual install), Debian, Ubuntu, Mint, Kali, Parrot, Tails, UNIX, Bash</p></div>
+            <div><h3 data-fr="Sécurité et vie privée">Security and privacy</h3><p data-fr="Wireshark, Nmap (bases), Tor, Proton Mail">Wireshark, Nmap (basics), Tor, Proton Mail</p></div>
             </div>
         </section>
             
         <section><h2 data-fr="Parcours">Background</h2>
         <ul>
-        <li data-fr="Epitech, études en informatique">Epitech, computer science studies</li>
-        <li data-fr="Journées portes ouvertes et Coding Clubs d’Epitech : ateliers gratuits d’initiation au code">Epitech open days and Coding Clubs: free beginner coding workshops</li>
+        <li data-fr="Epitech, études en informatique, avec les mathématiques">Epitech, computer science studies, including maths</li>
+        <li data-fr="Encadrante bénévole aux Journées portes ouvertes, aux Coding Clubs et au camp (Coding Clubs sur 3 jours) d’Epitech">Volunteer mentor at Epitech open days, Coding Clubs and coding camp (3-day Coding Club)</li>
         <li data-fr="Baccalauréat, brevet et PSC1 premiers secours (2022)">French Baccalauréat and Brevet, PSC1 first aid (2022)</li>
         </ul></section>
             
-        <section><h2 data-fr="Expériences">Experience</h2>
+        <section id="experience"><h2 data-fr="Expériences">Experience</h2>
             <ul>
                 <li data-fr="Club de judo, encadrante et arbitre bénévole (3 ans) : cours hebdomadaires pour les jeunes">Judo club, volunteer assistant coach and referee (3 years): weekly youth classes</li>
                 <li data-fr="Rose Festival, Toulouse : personnel d’accueil (3 jours) auprès d’un public de masse">Rose Festival, Toulouse: reception staff (3 days) for a very large audience</li>
@@ -78,20 +85,23 @@
                 <li data-fr="Atelier MATh.en.JEANS (4 ans) : problèmes ouverts avec un chercheur, présentations en congrès">MATh.en.JEANS research workshop (4 years): open problems with a researcher, conference talks</li>
             </ul>
         </section>
-            
-        <section id="terminal"><h2>Terminal</h2>
-            <p data-fr="Tape help, puis Entrée.">Type help, then press Enter.</p>
-            <div class="term"><pre id="sortie" aria-live="polite"></pre>
-            <label>$ <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></label></div>
-        </section>
 
         <section id="contact"><h2 data-fr="Me contacter">Contact me</h2>
-            <p data-fr="Je cherche un stage de 4 à 6 mois de juillet à décembre 2027, dans tout domaine de l'informatique (developpement, cybersécurité, DevOps, systèmes et réseaux, etc.). ">I am looking for a 4-to-6-month internship from July to December 2027 in any field of IT (software development, cybersecurity, DevOps, systems and networks, etc.).</p>
-            <p><a href="mailto:lea.de-paepe@epitech.eu">lea.de-paepe@epitech.eu</a></p>
-            <p><a href="https://github.com/PSEUDO">GitHub</a> · <a href="https://linkedin.com/in/PSEUDO">LinkedIn</a></p>
+            <p data-fr="Je cherche un stage de 4 à 6 mois de juillet à décembre 2027, dans tout domaine de l'informatique (développement, cybersécurité, DevOps, systèmes et réseaux, etc.). ">I am looking for a 4-to-6-month internship from July to December 2027 in any field of IT (software development, cybersecurity, DevOps, systems and networks, etc.).</p>
+            <p><a href="mailto:depaepelea07@gmail.com">depaepelea07@gmail.com</a></p>
+            <p><a href="https://github.com/Leade3">GitHub</a> · <a href="https://linkedin.com/in/PSEUDO">LinkedIn</a></p>
+            <p><button id="copier" type="button" data-fr="Copier mon e-mail">Copy my email</button> <span id="etat" role="status"></span></p>
         </section>
 
     </main>
+    <div id="terminal" hidden><div class="barre"><span>Terminal</span><button id="fermer" type="button" aria-label="Close terminal">×</button></div>
+            <p data-fr="Tape help, puis Entrée.">Type help, then press Enter.</p>
+            <div id="raccourcis"><button type="button">help</button><button type="button">whoami</button><button type="button">ls</button><button type="button">skills</button><button type="button">clear</button></div>
+            <div class="term"><pre id="sortie" aria-live="polite"></pre>
+            <label>$ <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></label></div>
+        </div>
+    <button id="ouvrir" type="button" aria-expanded="false">&gt;_ Terminal</button>
+    <a id="haut" href="#home" aria-label="Back to top">↑</a>
     <script src="script.js"></script>
 </body>
 </html>

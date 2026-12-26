@@ -39,7 +39,7 @@ const sortie = document.getElementById("sortie");
 const reponses = {
   help: ["Commands: whoami, ls, skills, contact, clear", "Commandes : whoami, ls, skills, contact, clear"],
   whoami: ["Epitech student, curious about cybersecurity, robotics and games.", "Étudiante à Epitech, attirée par la cybersécurité, la robotique et les jeux."],
-  ls: ["lain-os  hyprland-rice  duck-hunt  my_ls  my_printf", "lain-os  hyprland-rice  duck-hunt  my_ls  my_printf"],
+  ls: ["lain-os  hyprland-rice  duck-hunt  my_ls  my_printf  my_sudo", "lain-os  hyprland-rice  duck-hunt  my_ls  my_printf  my_sudo"],
   skills: ["C, C#, Python, SQL. Learning Rust and regex.", "C, C#, Python, SQL. J’apprends Rust et les regex."],
   contact: ["See the Contact section below.", "Voir la section Contact ci-dessous."]
 };
@@ -54,3 +54,57 @@ cmd.addEventListener("keydown", e => {
   sortie.textContent += `$ ${c}\n${r}\n`;
   sortie.scrollTop = sortie.scrollHeight;
 });
+
+// Thème clair / sombre
+document.getElementById("theme").onclick = () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "light" ? "dark" : "light";
+  try { localStorage.setItem("theme", r.dataset.theme); } catch {}
+};
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch {}
+
+// Apparition des sections au défilement
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const vue = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove("cache"); vue.unobserve(e.target); }
+  }));
+  document.querySelectorAll("main section").forEach(s => { s.classList.add("cache"); vue.observe(s); });
+}
+
+// Raccourcis du terminal (et historique avec les flèches)
+document.querySelectorAll("#raccourcis button").forEach(b => b.onclick = () => {
+  cmd.value = b.textContent;
+  cmd.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+});
+const historique = [];
+let position = 0;
+cmd.addEventListener("keydown", e => {
+  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+  e.preventDefault();
+  position = Math.max(0, Math.min(historique.length, position + (e.key === "ArrowUp" ? -1 : 1)));
+  cmd.value = historique[position] || "";
+});
+cmd.addEventListener("keydown", e => {
+  if (e.key === "Enter" && cmd.value.trim()) position = historique.push(cmd.value.trim());
+}, true);
+
+// Copier l'e-mail
+document.getElementById("copier").onclick = async () => {
+  const etat = document.getElementById("etat");
+  const email = "depaepelea07@gmail.com";
+  const fr = document.documentElement.lang === "fr";
+  try { await navigator.clipboard.writeText(email); etat.textContent = fr ? "E-mail copié." : "Email copied."; }
+  catch { etat.textContent = email; }
+};
+
+// Ouvrir et fermer le terminal
+const fenetre = document.getElementById("terminal");
+const ouvrir = document.getElementById("ouvrir");
+function montrer(oui) {
+  fenetre.hidden = !oui;
+  ouvrir.setAttribute("aria-expanded", oui);
+  (oui ? cmd : ouvrir).focus();
+}
+ouvrir.onclick = () => montrer(fenetre.hidden);
+document.getElementById("fermer").onclick = () => montrer(false);
+fenetre.addEventListener("keydown", e => { if (e.key === "Escape") montrer(false); });
